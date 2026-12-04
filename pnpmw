@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -x "$PROJECT_DIR/.tools/node_modules/.bin/node" ]; then
+  export PATH="$PROJECT_DIR/.tools/node_modules/.bin:$PATH"
+fi
+cd "$PROJECT_DIR"
+exec pnpm "$@"
